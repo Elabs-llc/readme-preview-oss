@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data:; style-src %SOURCE% 'unsafe-inline'; script-src 'nonce-%NONCE%';"
+    />
+    <style id="theme"></style>
+  </head>
+  <body>
+    <header>
+      <button id="outline" aria-expanded="false">☰ Contents</button>
+      <span id="name"></span>
+      <button id="mode">Auto</button>
+      <button id="html">HTML ↓</button>
+      <button id="pdf">PDF ↓</button>
+    </header>
+    <nav hidden></nav>
+    <main class="markdown-body"></main>
+    <footer>ReadMe Preview · Elabs LLC</footer>
+    <script nonce="%NONCE%" src="%FILE(dist/purify.min.js)%"></script>
+    <script nonce="%NONCE%" src="%FILE(dist/mermaid.min.js)%"></script>
+    <script nonce="%NONCE%" src="%FILE(media/view.js)%"></script>
+  </body>
+</html>
