@@ -1,5 +1,7 @@
 # ReadMe Preview
 
+[![Extension CI](https://github.com/Elabs-llc/readme-preview-oss/actions/workflows/ci.yml/badge.svg)](https://github.com/Elabs-llc/readme-preview-oss/actions/workflows/ci.yml) [![MIT licence](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Live Markdown preview for Visual Studio Code — by Elabs LLC.**
 
 Write documentation, inspect diagrams and export polished documents without leaving your editor. ReadMe Preview is a desktop VS Code extension designed for developers, students and open-source maintainers.
@@ -69,7 +71,7 @@ Press F5 in VS Code to launch the Extension Development Host. Edit source files 
 
 ## Contributing
 
-Bug reports, documentation improvements and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). For vulnerabilities, follow the [security policy](SECURITY.md).
+Bug reports, documentation improvements and focused pull requests are welcome. This repository is the community source repository for ReadMe Preview. Please use [GitHub Issues](https://github.com/Elabs-llc/readme-preview-oss/issues) for non-security reports. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). For vulnerabilities, follow the [security policy](SECURITY.md).
 
 ## Licence
 
