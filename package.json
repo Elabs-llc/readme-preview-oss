@@ -1,0 +1,85 @@
+{
+  "name": "readme-preview",
+  "displayName": "ReadMe Preview",
+  "version": "1.0.2",
+  "publisher": "elabs-llc",
+  "author": "Elabs LLC",
+  "license": "MIT",
+  "private": true,
+  "description": "Live Markdown preview with diagrams, synchronized scrolling and offline export. By Elabs LLC.",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "readmePreview.open",
+        "title": "ReadMe Preview: Open to the Side",
+        "icon": "media/icon.png"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "readmePreview.open",
+          "when": "editorLangId == markdown",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "readmePreview.open",
+        "key": "ctrl+k ctrl+m",
+        "mac": "cmd+k cmd+m",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "ReadMe Preview",
+      "properties": {
+        "readmePreview.syncScroll": {
+          "type": "boolean",
+          "default": true,
+          "description": "Synchronize editor and preview scrolling."
+        },
+        "readmePreview.customCSS": {
+          "type": "string",
+          "default": "",
+          "description": "Custom preview CSS in trusted workspaces."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc && node build.cjs",
+    "package": "npm run build && vsce package --no-dependencies",
+    "test": "npm run build && node test.cjs",
+    "format": "prettier --write \"src/*.ts\" \"media/*.{js,css,html}\" \"*.cjs\" tsconfig.json .vscode/launch.json",
+    "format:check": "prettier --check \"src/*.ts\" \"media/*.{js,css,html}\" \"*.cjs\" tsconfig.json .vscode/launch.json"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^4.1.1",
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.28.2",
+    "github-markdown-css": "^5.9.0",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.2",
+    "mermaid": "^11.17.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.9.4",
+    "typescript": "^5.9.3"
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Elabs-llc/readme-preview-oss.git"
+  }
+}
