@@ -1,0 +1,133 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px system-ui;
+}
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+}
+header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--edge);
+  z-index: 5;
+}
+footer {
+  justify-content: center;
+  opacity: 0.65;
+  padding-bottom: 32px;
+}
+#name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-weight: 600;
+}
+button,
+nav a {
+  border: 1px solid transparent;
+  background: none;
+  font: inherit;
+  color: inherit;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover,
+nav a:hover,
+button[aria-expanded='true'] {
+  background: var(--edge);
+}
+#pdf {
+  background: var(--accent);
+  color: var(--paper);
+  font-weight: 600;
+}
+nav {
+  position: fixed;
+  top: 50px;
+  left: 12px;
+  max-height: 75vh;
+  overflow: auto;
+  max-width: 85%;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  box-shadow: 0 8px 24px #0002;
+  z-index: 6;
+}
+nav a {
+  display: block;
+  text-decoration: none;
+}
+.markdown-body {
+  max-width: 940px;
+  margin: auto;
+  padding: clamp(18px, 5vw, 50px);
+  overflow-wrap: anywhere;
+}
+.markdown-body pre {
+  position: relative;
+  padding-right: 64px;
+}
+.markdown-body pre button {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  font: 12px system-ui;
+  border-color: var(--edge);
+  background: var(--paper);
+}
+.markdown-body .diagram {
+  text-align: center;
+  overflow: auto;
+}
+.markdown-body [id] {
+  scroll-margin-top: 64px;
+}
+@media (max-width: 400px) {
+  #name {
+    display: none;
+  }
+  header {
+    justify-content: space-between;
+    padding: 8px 3px;
+    gap: 0;
+  }
+}
+/* Exports use the same article markup. Keep headings with the text that follows. */
+@media print {
+  .markdown-body {
+    padding: 0;
+    font-size: 11pt;
+  }
+  .markdown-body pre {
+    white-space: pre-wrap;
+  }
+  pre,
+  tr,
+  svg {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  @page {
+    margin: 18mm;
+  }
+}
